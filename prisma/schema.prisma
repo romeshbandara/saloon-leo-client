@@ -19,6 +19,7 @@ enum Role {
 }
 
 enum Permissions {
+  ALL
   CREATE_STAFF
   READ_STAFF
   UPDATE_STAFF
@@ -27,6 +28,9 @@ enum Permissions {
   READ_CUSTOMER
   UPDATE_CUSTOMER
   DELETE_CUSTOMER
+  CREATE_PRODUCT
+  READ_PRODUCT
+  MANAGE_PRODUCT
 }
 
 enum Status {

@@ -4,7 +4,8 @@ import prisma from "@/lib/prisma";
 import bcrypt, { compare } from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";
 import * as jose from "jose";
-import { permission } from "process";
+import { UserJWTInfo } from "@/dto/userJWTInfo";
+
 
 
 export async function POST(req: NextRequest) {
@@ -41,14 +42,14 @@ export async function POST(req: NextRequest) {
 
         if (isPasswordMatch) {
 
-            const userInformation = {
+            const userInformation : UserJWTInfo = {
                 id: user.id,
                 email: user.email,
                 firstName: user.firstName,
                 lastName: user.lastName,
                 role: user.role,
                 image: user.image,
-                permission: user.permissions
+                permissions: user.permissions
             }
 
             const signature = process.env.JOSE_JWT_SECRET
@@ -59,7 +60,7 @@ export async function POST(req: NextRequest) {
 
             const token = await new jose.SignJWT(userInformation).setProtectedHeader({ alg: "HS256" }).setExpirationTime("48h").sign(signatureEncoded)
 
-            const response = NextResponse.json({ message: "Logged in successfully" },{status : 200})
+            const response = NextResponse.json({ message: "Logged in successfully", user : user },{status : 200})
 
             response.cookies.set(
                 {

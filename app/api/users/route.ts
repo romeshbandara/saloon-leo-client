@@ -25,10 +25,7 @@ export async function POST(req: NextRequest) {
             }
         )
 
-        if (exsistingUser != null) {
-
-            return NextResponse.json({message:"User already exsist", user : exsistingUser},{status : 400})
-        }
+        
 
         const passwordHash = await bcrypt.hash(body.password, 12)
 
