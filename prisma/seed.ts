@@ -12,7 +12,7 @@ const prisma = new PrismaClient({
 
 const userData: Prisma.UserCreateInput[] = [
   {
-    email: "admin@gmail.com",
+    email: "admin@saloonleo.lk",
     firstName : "Admin",
     lastName : "admin",
     password : "$2b$12$wEej5MbjYS2TPoXKWKzuh.4iz25oW07/kWPMYagvLa3xTrGHrnT62",
