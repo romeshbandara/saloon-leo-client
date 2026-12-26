@@ -86,16 +86,22 @@ enum MediaType {
   DOCUMENT
 }
 
+enum StorageService{
+  AWS_S3
+  SUPABASE
+}
+
 model Media {
   id              String    @id @default(uuid())
-  url             String
+  index           Int       @unique @default(autoincrement())
   type            MediaType
+  storageService  StorageService
   name            String
   createdAt       DateTime  @default(now())
   createdByUserId String?
-  productId String?
+  productId       String?
 
   //Foreign key constraint
-  createdByUser User? @relation(fields: [createdByUserId], references: [id])
-  product Product? @relation(fields: [productId],references: [id])
+  createdByUser User?    @relation(fields: [createdByUserId], references: [id])
+  product       Product? @relation(fields: [productId], references: [id])
 }
